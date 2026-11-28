@@ -13,9 +13,18 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+
+        // PRDownloader
         maven {
             url 'https://jitpack.io'
         }
+
+        // Repository tambahan untuk library lama
+        maven {
+            url 'https://maven.aliyun.com/repository/jcenter'
+        }
+
+        jcenter()
     }
 }
 
