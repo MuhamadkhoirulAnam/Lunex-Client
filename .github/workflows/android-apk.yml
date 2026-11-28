@@ -1,0 +1,58 @@
+
+name: Build Lunex Client APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - GTA-2.10
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android NDK and CMake
+        run: |
+          yes | sdkmanager --licenses
+          sdkmanager "ndk;26.2.11394342" "cmake;3.22.1"
+
+      - name: Generate temporary signing key
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/../keys"
+          keytool -genkeypair -v \
+            -keystore "$GITHUB_WORKSPACE/../keys/new.jks" \
+            -storepass 123123 \
+            -alias key0 \
+            -keypass 123123 \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Lunex Client, O=Lunex, C=ID"
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Lunex-Client-GTA-2.10
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
