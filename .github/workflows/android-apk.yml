@@ -25,11 +25,12 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android NDK and CMake
         run: |
-          yes | sdkmanager --licenses
           sdkmanager "ndk;26.2.11394342" "cmake;3.22.1"
 
       - name: Generate temporary signing key
