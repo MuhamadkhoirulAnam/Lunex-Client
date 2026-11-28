@@ -36,6 +36,7 @@ jobs:
       - name: Generate temporary signing key
         run: |
           mkdir -p "$GITHUB_WORKSPACE/../keys"
+
           keytool -genkeypair -v \
             -keystore "$GITHUB_WORKSPACE/../keys/new.jks" \
             -storepass 123123 \
@@ -49,7 +50,7 @@ jobs:
       - name: Build APK
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon --refresh-dependencies assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
