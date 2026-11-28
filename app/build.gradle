@@ -1,4 +1,3 @@
-
 apply plugin: 'com.android.application'
 apply plugin: 'com.google.gms.google-services'
 apply plugin: 'com.google.firebase.crashlytics'
@@ -44,7 +43,6 @@ android {
         jniLibs {
             excludes += ['META-INF/*']
         }
-
         resources {
             excludes += ['META-INF/*']
         }
@@ -61,7 +59,6 @@ android {
             debuggable false
             jniDebuggable false
             minifyEnabled false
-
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
         }
@@ -76,7 +73,6 @@ android {
             debuggable false
             jniDebuggable false
             minifyEnabled false
-
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig signingConfigs.release
         }
@@ -100,22 +96,19 @@ android {
 dependencies {
     implementation fileTree(dir: "libs", include: ["*.jar"])
 
-    // AndroidX
     implementation 'androidx.appcompat:appcompat:1.1.0'
     implementation 'com.google.android.material:material:1.3.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
     implementation 'androidx.navigation:navigation-fragment:2.3.5'
     implementation 'androidx.navigation:navigation-ui:2.3.5'
 
-    // Testing
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
 
-    // PRDownloader
-    implementation 'com.github.amitshekharitbhu:PRDownloader:1.0.2'
+    // PRDownloader - Correct group name
+    implementation 'com.github.amitshekhariitbhu:PRDownloader:1.0.2'
 
-    // Networking
     implementation 'com.android.volley:volley:1.2.1'
     implementation 'com.intuit.sdp:sdp-android:1.1.0'
 
@@ -125,7 +118,6 @@ dependencies {
     implementation 'com.google.firebase:firebase-crashlytics-ndk:18.3.5'
     implementation 'com.google.firebase:firebase-messaging:23.1.1'
 
-    // Other libraries
     implementation 'org.ini4j:ini4j:0.5.4'
     implementation 'com.github.bumptech.glide:glide:4.13.0'
     implementation 'androidx.lifecycle:lifecycle-process:2.2.0'
